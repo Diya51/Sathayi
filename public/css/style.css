@@ -54,9 +54,19 @@ body{
 }
 
 /* /card/ */
-.listing-card{
-    border:none !important;
+.listing-card {
+    border: none !important;      /* no border normally */
+    border-radius: 0;             /* no rounding normally */
+    box-shadow: none;             /* no shadow normally */
     margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-10px) scale(1.03); /* lift slightly */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); /* subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 5;
 }
 .review-card {
     border: 2px solid #ccc !important;
@@ -87,11 +97,10 @@ body{
 }
 /* /card effect/ */
 .card-img-overlay{
-    opacity: 0;
+     transition: opacity 0.3s ease, background-color 0.3s ease;
 }
 .card-img-overlay:hover{
-    opacity:0.2;
-    background-color: wheat;
+ transition: opacity 0.3s ease, background-color 0.3s ease;
 }
 
 
